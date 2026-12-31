@@ -72,7 +72,8 @@
   <main class="card">
     <h1>갓피플성경 여는 중...</h1>
     <p>자동으로 열리지 않으면 아래 버튼을 눌러 주세요.<br/>(앱이 없으면 스토어로 이동해요)</p>
-    <a class="btn primary" id="openPlanBtn" href="intent://link?service=my&route=%2Fmy%3Fopen%3Dplan#Intent;scheme=gpbible;package=com.godpeople.GPBIBLE;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.godpeople.GPBIBLE;end">통독계획표 바로 열기</a>
+    <a class="btn primary" id="openBibleBtn" href="intent://#Intent;scheme=gpbible;package=com.godpeople.GPBIBLE;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.godpeople.GPBIBLE;end">성경 본문 바로 열기</a>
+    <a class="btn" id="openPlanBtn" href="intent://link?service=my&route=%2Fmy%3Fopen%3Dplan#Intent;scheme=gpbible;package=com.godpeople.GPBIBLE;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.godpeople.GPBIBLE;end">통독계획표 (MY) 열기</a>
     <a class="btn" id="openPrayBtn" href="intent://link?service=pray&route=%2Fpray#Intent;scheme=gpbible;package=com.godpeople.GPBIBLE;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.godpeople.GPBIBLE;end">기도 화면 열기</a>
     <a class="btn" id="openMoimBtn" href="intent://link?service=moim&route=%2Fmoim%2F0#Intent;scheme=gpbible;package=com.godpeople.GPBIBLE;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.godpeople.GPBIBLE;end">모임 화면 열기</a>
     <a class="btn subtle" href="https://play.google.com/store/apps/details?id=com.godpeople.GPBIBLE">Google Play에서 열기</a>
@@ -83,23 +84,25 @@
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-      var planIntent = "intent://link?service=my&route=%2Fmy%3Fopen%3Dplan#Intent;scheme=gpbible;package=com.godpeople.GPBIBLE;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.godpeople.GPBIBLE;end";
+      var bibleIntent = "intent://#Intent;scheme=gpbible;package=com.godpeople.GPBIBLE;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.godpeople.GPBIBLE;end";
+      var bibleIOS = "gpbible://";
       var planIOS = "gpbible://link?service=my&route=%2Fmy%3Fopen%3Dplan";
       var prayIOS = "gpbible://link?service=pray&route=%2Fpray";
       var moimIOS = "gpbible://link?service=moim&route=%2Fmoim%2F0";
 
       if (isIOS) {
+        document.getElementById("openBibleBtn").href = bibleIOS;
         document.getElementById("openPlanBtn").href = planIOS;
         document.getElementById("openPrayBtn").href = prayIOS;
         document.getElementById("openMoimBtn").href = moimIOS;
       }
 
-      // Try automatic jump once on load
+      // Try automatic jump once on load (plain scheme -> opens app/last Bible screen)
       setTimeout(function () {
         if (isAndroid) {
-          window.location.href = planIntent;
+          window.location.href = bibleIntent;
         } else if (isIOS) {
-          window.location.href = planIOS;
+          window.location.href = bibleIOS;
         }
       }, 150);
     })();
